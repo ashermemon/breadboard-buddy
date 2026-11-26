@@ -1,0 +1,99 @@
+:root {
+  --aqua: #16807b;
+  --aquadark: #0e5f5b;
+  --aquadarker: #094744;
+  --aqualight: #bfe2dc;
+  --aqualighter: #dcf1ee;
+  --aquawhite: #d5eeea;
+
+  --yellow: #ffc845;
+  --yellowedge: #efb22e;
+  --yellowdark: #d29a1c;
+  --yellowwhite: #fff3cc;
+
+  --orange: #ff8a3d;
+  --orangetext: #a6481a;
+  --orangewhite: #ffefe2;
+
+  --leaf: #1e8a4f;
+  --leafedge: #136138;
+  --leafbright: #2dae68;
+  --leaftext: #0e6b3d;
+  --leafwhite: #ddf6e7;
+
+  --coral: #ff5a3c;
+  --coraldark: #d93b21;
+  --err: #e0573e;
+  --errtext: #9c2512;
+  --errlight: #ffe6e1;
+
+  --sand: #f5e9cf;
+  --sandlight: #fbf4e4;
+  --sandedge: #e5d3aa;
+  --sanddark: #eadbb8;
+  --sandtext: #5e4e2b;
+
+  --black: #24262b;
+  --graphite: #484c55;
+  --slate: #5f636c;
+  --pebble: #6b6f78;
+  --linebold: #c8d6d2;
+  --line: #dce6e3;
+  --background: #eff5f3;
+  --cloud: #f7faf9;
+  --white: #ffffff;
+
+  --railred: #e5484d;
+  --railblue: #3e7bd6;
+  --metal: #8d96ab;
+}
+
+html,
+body,
+#root {
+  background-color: var(--background);
+  min-height: 100vh;
+  margin: 0;
+}
+
+.container {
+  padding: 16px;
+}
+
+.btn {
+  background-color: var(--aqua);
+  color: var(--white);
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.text {
+  color: var(--leaftext);
+}
+
+.topbar {
+  background-color: var(--background);
+}
+
+.background {
+  background-color: var(--background);
+  min-height: 100vh;
+}
+
+.progbar-container {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  background-color: var(--aqualight);
+}
+
+.progbar-step {
+  width: 30px;
+  height: 5px;
+  background-color: var(--aquadark);
+}
+
+.progbar-step-filled {
+  background-color: var(--yellowdark);
+}
