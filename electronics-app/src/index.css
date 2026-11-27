@@ -46,6 +46,13 @@
   --railred: #e5484d;
   --railblue: #3e7bd6;
   --metal: #8d96ab;
+
+  --radius-xs: 0.625rem;
+  --radius-s: 0.75rem;
+  --radius-m: 1rem;
+  --radius-l: 1.25rem;
+  --radius-xl: 1.5rem;
+  --radius-pill: 9999999px;
 }
 
 html,
@@ -56,15 +63,21 @@ body,
   margin: 0;
 }
 
+button {
+  border: none;
+}
 .container {
-  padding: 16px;
+  padding: 1.3rem;
 }
 
-.btn {
-  background-color: var(--aqua);
-  color: var(--white);
-  padding: 12px;
-  border-radius: 8px;
+.x-btn {
+  background-color: transparent;
+  color: var(--graphite);
+  flex: 0 0 auto;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .text {
@@ -72,7 +85,13 @@ body,
 }
 
 .topbar {
-  background-color: var(--background);
+  background-color: var(--white);
+  flex-direction: row;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 0.5rem 2rem;
 }
 
 .background {
@@ -81,19 +100,29 @@ body,
 }
 
 .progbar-container {
-  width: 100%;
+  flex: 1;
   display: flex;
   flex-direction: row;
-  gap: 10px;
-  background-color: var(--aqualight);
+  align-items: center;
+  gap: 1.5rem;
 }
 
 .progbar-step {
-  width: 30px;
-  height: 5px;
-  background-color: var(--aquadark);
+  flex: 1;
+  height: 1.2rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--aqualight);
 }
 
-.progbar-step-filled {
+.progbar-step.progbar-step-filled {
+  background-color: var(--aqua);
+}
+
+.progbar-step.progbar-step-current {
   background-color: var(--yellowdark);
+}
+
+.streak-text {
+  color: var(--orangetext);
+  font-size: 1.4rem;
 }

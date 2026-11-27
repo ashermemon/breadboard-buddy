@@ -4,18 +4,25 @@ type Props = {
   setFilled: React.Dispatch<React.SetStateAction<number>>;
 };
 
-export default function FragmentedProgressBar(props: Props) {
+export default function FragmentedProgressBar({
+  steps,
+  filled,
+  setFilled,
+}: Props) {
   return (
     <div className="progbar-container">
-      {Array.from({ length: props.steps }, (_, index) => (
-        <div
+      {Array.from({ length: steps }, (_, index) => (
+        <button
+          onClick={() => setFilled(index)}
           key={index}
-          className={
-            props.filled <= index
-              ? "progbar-step"
-              : "progbar-step progbar-step-filled"
-          }
-        ></div>
+          className={`progbar-step ${
+            index === filled
+              ? `progbar-step-current`
+              : index < filled
+                ? `progbar-step-filled`
+                : ``
+          }`}
+        ></button>
       ))}
     </div>
   );
