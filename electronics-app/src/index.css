@@ -53,6 +53,12 @@
   --radius-l: 1.25rem;
   --radius-xl: 1.5rem;
   --radius-pill: 9999999px;
+
+  --font-display:
+    "Bricolage Grotesque", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-body:
+    "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI",
+    sans-serif;
 }
 
 html,
@@ -61,6 +67,16 @@ body,
   background-color: var(--background);
   min-height: 100vh;
   margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+h1,
+h2,
+h3,
+button {
+  font-family: var(--font-display);
+  font-weight: 800;
 }
 
 button {
@@ -80,11 +96,25 @@ button {
   justify-content: center;
 }
 
+.elevated-btn {
+  background-color: var(--leaf);
+  color: var(--white);
+  padding: 1rem 2.5rem;
+  border-radius: var(--radius-m);
+  font-size: 1.2rem;
+  min-height: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 0 var(--leafedge);
+  cursor: pointer;
+}
+
 .text {
   color: var(--leaftext);
 }
 
-.topbar {
+.top-bar {
   background-color: var(--white);
   flex-direction: row;
   display: flex;
@@ -93,10 +123,48 @@ button {
   gap: 2rem;
   padding: 0.5rem 2rem;
 }
+.main-section {
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  flex-direction: row;
+  flex: 1;
+}
+.canvas-section {
+  background-color: var(--white);
+  border: 2px var(--line) solid;
+  display: flex;
+  flex: 2.3;
+  margin: 1rem;
+  border-radius: var(--radius-xl);
+}
+.chat-section {
+  background-color: var(--white);
+  border: 2px var(--line) solid;
+  display: flex;
+  flex: 1;
+  margin: 1rem;
+  border-radius: var(--radius-xl);
+}
+
+.bottom-bar {
+  background-color: var(--leafwhite);
+  border-top: 2px var(--leafbright) solid;
+  padding: 0.5rem 2rem;
+  flex-direction: row;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 
 .background {
   background-color: var(--background);
   min-height: 100vh;
+  flex-direction: column;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
 }
 
 .progbar-container {
@@ -125,4 +193,9 @@ button {
 .streak-text {
   color: var(--orangetext);
   font-size: 1.4rem;
+}
+
+.bottom-bar h2,
+.bottom-bar p {
+  margin: 1rem;
 }
