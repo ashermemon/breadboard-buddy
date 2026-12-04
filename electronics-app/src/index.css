@@ -71,6 +71,13 @@ body,
   font-size: 1rem;
 }
 
+/* h1,
+h2,
+h3 {
+  margin: 0;
+  padding: 0;
+} */
+
 h1,
 h2,
 h3,
@@ -147,6 +154,7 @@ button {
   display: flex;
   flex: 1;
   margin: 1rem;
+  padding: 1.3rem;
   border-radius: var(--radius-xl);
 }
 
@@ -212,6 +220,7 @@ button {
   pointer-events: none;
   z-index: 10;
 }
+
 .action-btn-container {
   gap: 0.8rem;
   display: flex;
