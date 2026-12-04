@@ -138,6 +138,8 @@ button {
   flex: 2.3;
   margin: 1rem;
   border-radius: var(--radius-xl);
+  position: relative;
+  overflow: hidden;
 }
 .chat-section {
   background-color: var(--white);
@@ -198,4 +200,44 @@ button {
 .bottom-bar h2,
 .bottom-bar p {
   margin: 1rem;
+}
+.canvas-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 10;
+}
+.action-btn-container {
+  gap: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+  justify-self: flex-end;
+  pointer-events: auto;
+}
+
+.elevated-btn.action-btn {
+  background-color: var(--white);
+  color: var(--black);
+  aspect-ratio: 1;
+  padding: 0.5rem 0.5rem;
+  height: 3rem;
+  border-radius: var(--radius-m);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: solid 2.7px var(--line);
+  box-shadow: 0 5px 0 var(--line);
+  cursor: pointer;
+}
+.elevated-btn.action-btn.active {
+  background-color: var(--aqualighter);
+  color: var(--aquadark);
+  border-color: var(--aquadark);
+  box-shadow: 0 5px 0 var(--aquadark);
 }

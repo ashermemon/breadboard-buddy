@@ -1,10 +1,30 @@
-import { useState, useRef } from "react";
-import type { Mesh } from "three";
+import { useState, useRef, Suspense } from "react";
+import { LineLoop, type Mesh } from "three";
 import FragmentedProgressBar from "./components/fragmentedprogbar";
-import { X, Flame } from "lucide-react";
+import {
+  X,
+  Flame,
+  Zap,
+  Cpu,
+  Tag,
+  ListRestart,
+  ArrowDownCircle,
+  RotateCcw,
+} from "lucide-react";
 import { Canvas, useFrame } from "@react-three/fiber";
 
-import { OrbitControls } from "@react-three/drei";
+import { Environment, OrbitControls, useGLTF } from "@react-three/drei";
+import TopBar from "./components/topbar";
+import BottomBar from "./components/bottombar";
+import ControlButton from "./components/controlbutton";
+
+useGLTF.preload("/models/placeholder-models/scene.gltf");
+
+function BreadBoard() {
+  const { scene } = useGLTF("/models/placeholder-models/scene.gltf");
+
+  return <primitive object={scene} scale={1} position={[0, 0, 0]} />;
+}
 
 function SpinningBox() {
   const meshRef = useRef<Mesh>(null);
@@ -25,51 +45,46 @@ function SpinningBox() {
 
 function App() {
   const [filled, setFilled] = useState(0);
-  const [streak] = useState(0);
+  const [streak, setStreak] = useState(0);
+  const [showLabels, setShowLabels] = useState(false);
+  const [flowVisible, setFlowVisible] = useState(false);
 
   return (
     <div className="background">
-      <div className="top-bar">
-        <button className="x-btn">
-          <X size={25} strokeWidth={2.5} color="var(--graphite)" />
-        </button>
-        <FragmentedProgressBar
-          steps={10}
-          setFilled={setFilled}
-          filled={filled}
-        ></FragmentedProgressBar>
-        <button className="x-btn" style={{ gap: 10 }}>
-          <Flame
-            size={25}
-            strokeWidth={2.5}
-            color="var(--orange)"
-            fill="var(--coral)"
-          />
-          <h2 className="streak-text">{streak}</h2>
-        </button>
-      </div>
+      <TopBar setFilled={setFilled} filled={filled} streak={streak}></TopBar>
       <div className="main-section">
         <div className="canvas-section">
-          <Canvas>
+          <Canvas camera={{ near: 0.01, far: 10 }}>
             <ambientLight intensity={0.5} />
             <directionalLight position={[5, 5, 5]} intensity={1} />
-            <SpinningBox />
-            <OrbitControls />
+            {/* <SpinningBox /> */}
+            <Suspense fallback={null}>
+              <BreadBoard />
+              <Environment preset="warehouse" />
+            </Suspense>
+            <OrbitControls minDistance={0.09} maxDistance={0.15} />
           </Canvas>
+          <div className="canvas-overlay">
+            <div className="action-btn-container">
+              <ControlButton Icon={RotateCcw}></ControlButton>
+              <ControlButton
+                active={showLabels}
+                onPress={() => setShowLabels((prev) => !prev)}
+                Icon={Tag}
+              ></ControlButton>
+              <ControlButton
+                active={flowVisible}
+                onPress={() => setFlowVisible((prev) => !prev)}
+                Icon={Zap}
+              ></ControlButton>
+            </div>
+          </div>
         </div>
         <div className="chat-section">
           <h2>BreadBoard Buddy</h2>
         </div>
       </div>
-      <div className="bottom-bar">
-        <div>
-          <h2 className="text">You are correct!</h2>
-          <p className="text">
-            The shorter leg of the LED is known as the cathode!
-          </p>
-        </div>
-        <button className="elevated-btn">{`Continue→`}</button>
-      </div>
+      <BottomBar></BottomBar>
     </div>
   );
 }
