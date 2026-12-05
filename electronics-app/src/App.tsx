@@ -11,6 +11,7 @@ import {
   ListRestart,
   ArrowDownCircle,
   RotateCcw,
+  Lightbulb,
 } from "lucide-react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 
@@ -18,6 +19,7 @@ import { Environment, OrbitControls, useGLTF } from "@react-three/drei";
 import TopBar from "./components/topbar";
 import BottomBar from "./components/bottombar";
 import ControlButton from "./components/controlbutton";
+import MaterialTag from "./components/materialtag";
 
 useGLTF.preload("/models/placeholder-models/scene.gltf");
 
@@ -110,6 +112,12 @@ function App() {
             />
           </Canvas>
           <div className="canvas-overlay">
+            <MaterialTag
+              text={"Red LED"}
+              quantity={1}
+              element="wokwi-led"
+              elementProps={{ color: "red" }}
+            ></MaterialTag>
             <div className="action-btn-container">
               <ControlButton
                 onPress={() => setResetCount((c) => c + 1)}

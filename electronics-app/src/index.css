@@ -217,20 +217,19 @@ button {
   position: absolute;
   inset: 0;
   padding: 1.3rem;
+
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-start;
   pointer-events: none;
   z-index: 10;
 }
 
 .action-btn-container {
+  margin-top: auto;
   gap: 0.8rem;
   display: flex;
   flex-direction: column;
   align-self: flex-start;
-  justify-self: flex-end;
   pointer-events: auto;
 }
 
@@ -253,4 +252,15 @@ button {
   color: var(--aquadark);
   border-color: var(--aquadark);
   box-shadow: 0 5px 0 var(--aquadark);
+}
+
+.elevated-btn.action-btn.active.material-tag {
+  aspect-ratio: 2;
+  box-shadow: none;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0.8rem;
+  align-self: flex-end;
 }
