@@ -132,7 +132,7 @@ button {
   padding: 0.5rem 2rem;
 }
 .main-section {
-  padding: 1rem 2rem;
+  padding: 0.5rem 1rem;
   display: flex;
   justify-content: space-between;
   align-items: stretch;
@@ -146,7 +146,7 @@ button {
   display: flex;
   flex: 2.3;
   min-height: 0;
-  margin: 1rem;
+  margin: 0.5rem;
   border-radius: var(--radius-xl);
   position: relative;
   overflow: hidden;
@@ -157,7 +157,7 @@ button {
   display: flex;
   flex: 1;
   min-height: 0;
-  margin: 1rem;
+  margin: 0.5rem;
   padding: 1.3rem;
   border-radius: var(--radius-xl);
 }
@@ -186,7 +186,7 @@ button {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 1.5rem;
+  gap: 0.7rem;
 }
 
 .progbar-step {
@@ -271,7 +271,7 @@ button {
   box-sizing: border-box;
   height: 4.5rem;
   aspect-ratio: 2;
-  box-shadow: none;
+  box-shadow: 0 2px 0 var(--aquadark);
   display: flex;
   justify-content: flex-start;
   align-items: center;
@@ -283,12 +283,12 @@ button {
   aspect-ratio: auto;
   box-sizing: border-box;
   height: 4.5rem;
-  box-shadow: none;
+  box-shadow: 0 2px 0 var(--line);
   display: flex;
   justify-content: flex-start;
   align-items: center;
   gap: 1rem;
-  padding: 0.5rem 0.8rem;
+  padding: 1rem 1.5rem;
 }
 
 .elevated-btn.action-btn.step-label > p {
