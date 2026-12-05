@@ -20,6 +20,7 @@ import TopBar from "./components/topbar";
 import BottomBar from "./components/bottombar";
 import ControlButton from "./components/controlbutton";
 import MaterialTag from "./components/materialtag";
+import StepLabel from "./components/steplabel";
 
 useGLTF.preload("/models/placeholder-models/scene.gltf");
 
@@ -112,12 +113,17 @@ function App() {
             />
           </Canvas>
           <div className="canvas-overlay">
-            <MaterialTag
-              text={"Red LED"}
-              quantity={1}
-              element="wokwi-led"
-              elementProps={{ color: "red" }}
-            ></MaterialTag>
+            <div className="overlay-top">
+              <StepLabel step={4} text="Connect the LED"></StepLabel>
+              <div className="material-tags">
+                <MaterialTag
+                  text={"Red LED"}
+                  quantity={1}
+                  element="wokwi-led"
+                  elementProps={{ color: "red" }}
+                ></MaterialTag>
+              </div>
+            </div>
             <div className="action-btn-container">
               <ControlButton
                 onPress={() => setResetCount((c) => c + 1)}
