@@ -169,6 +169,7 @@ function App() {
           </p>
           <audio ref={audioRef} src={src} autoPlay />
           <AudioPlayer audioRef={audioRef} peaks={peaks}></AudioPlayer>
+          <div className={"line"}></div>
         </div>
       </div>
       <BottomBar></BottomBar>

@@ -80,8 +80,9 @@ h3 {
 } */
 
 .chat-text {
-  font-size: 1.4rem;
-  line-height: 2;
+  font-size: 1.3rem;
+  line-height: 1.9;
+  padding-bottom: 0.15rem;
 }
 
 h1,
@@ -135,6 +136,7 @@ button {
   justify-content: space-between;
   gap: 2rem;
   padding: 0.5rem 2rem;
+  border-bottom: 2px solid var(--line);
 }
 .main-section {
   padding: 0.5rem 1rem;
@@ -263,14 +265,14 @@ button {
   align-items: center;
   justify-content: center;
   border: solid 2.7px var(--line);
-  box-shadow: 0 5px 0 var(--line);
+  box-shadow: 0 3px 0 var(--line);
   cursor: pointer;
 }
 .elevated-btn.action-btn.active {
   background-color: var(--aqualighter);
   color: var(--aquadark);
   border-color: var(--aquadark);
-  box-shadow: 0 5px 0 var(--aquadark);
+  box-shadow: 0 3px 0 var(--aquadark);
 }
 
 .elevated-btn.action-btn.active.material-tag {
@@ -320,4 +322,11 @@ button {
     var(--aqua) var(--fill, 0%),
     var(--linebold) var(--fill, 0%)
   );
+}
+
+.line {
+  height: 2px;
+  background-color: var(--line);
+  width: 100%;
+  margin-top: 2rem;
 }
