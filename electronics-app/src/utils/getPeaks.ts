@@ -1,6 +1,6 @@
 export async function getPeaks(
   audioData: ArrayBuffer,
-  bars = 24,
+  bars = 20,
 ): Promise<number[]> {
   const ctx = new AudioContext();
   const decoded = await ctx.decodeAudioData(audioData.slice(0));

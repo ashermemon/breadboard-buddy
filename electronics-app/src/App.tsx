@@ -23,6 +23,7 @@ import ControlButton from "./components/controlbutton";
 import MaterialTag from "./components/materialtag";
 import StepLabel from "./components/steplabel";
 import AudioPlayer from "./components/audioplayer";
+import { getPeaks } from "./utils/getPeaks";
 
 useGLTF.preload("/models/placeholder-models/scene.gltf");
 
@@ -87,6 +88,22 @@ function App() {
   const [flowVisible, setFlowVisible] = useState(false);
   const [resetCount, setResetCount] = useState(0);
 
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [peaks, setPeaks] = useState<number[]>([]);
+  const [src, setSrc] = useState("");
+
+  // TEMP: local test clip instead of ElevenLabs. Swap back to /api/tts later.
+  async function speak(_text: string) {
+    const res = await fetch("/test-audio/sample.wav");
+    const data = await res.arrayBuffer();
+    setPeaks(await getPeaks(data));
+    setSrc(URL.createObjectURL(new Blob([data], { type: "audio/wav" })));
+  }
+
+  useEffect(() => {
+    speak("test");
+  }, []);
+
   return (
     <div className="background">
       <TopBar setFilled={setFilled} filled={filled} streak={streak}></TopBar>
@@ -150,7 +167,8 @@ function App() {
             An LED only lets current flow one way. The longer leg is the anode
             (+). The shorter leg is the cathode (−), and it goes toward ground.
           </p>
-          <AudioPlayer></AudioPlayer>
+          <audio ref={audioRef} src={src} autoPlay />
+          <AudioPlayer audioRef={audioRef} peaks={peaks}></AudioPlayer>
         </div>
       </div>
       <BottomBar></BottomBar>

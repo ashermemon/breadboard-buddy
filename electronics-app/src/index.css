@@ -301,3 +301,23 @@ button {
   line-height: 1;
   white-space: nowrap;
 }
+
+.waveform {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 1.5rem;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+.bar {
+  flex: 1;
+  min-height: 3px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    to right,
+    var(--aqua) var(--fill, 0%),
+    var(--linebold) var(--fill, 0%)
+  );
+}
