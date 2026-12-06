@@ -12,6 +12,7 @@ import {
   ArrowDownCircle,
   RotateCcw,
   Lightbulb,
+  Camera,
 } from "lucide-react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 
@@ -21,6 +22,7 @@ import BottomBar from "./components/bottombar";
 import ControlButton from "./components/controlbutton";
 import MaterialTag from "./components/materialtag";
 import StepLabel from "./components/steplabel";
+import AudioPlayer from "./components/audioplayer";
 
 useGLTF.preload("/models/placeholder-models/scene.gltf");
 
@@ -127,7 +129,7 @@ function App() {
             <div className="action-btn-container">
               <ControlButton
                 onPress={() => setResetCount((c) => c + 1)}
-                Icon={RotateCcw}
+                Icon={Camera}
               ></ControlButton>
               <ControlButton
                 active={showLabels}
@@ -144,6 +146,11 @@ function App() {
         </div>
         <div className="chat-section">
           <h2 style={{ margin: 0, padding: 0 }}>Chat and Transcript</h2>
+          <p className="chat-text">
+            An LED only lets current flow one way. The longer leg is the anode
+            (+). The shorter leg is the cathode (−), and it goes toward ground.
+          </p>
+          <AudioPlayer></AudioPlayer>
         </div>
       </div>
       <BottomBar></BottomBar>
