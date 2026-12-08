@@ -308,14 +308,14 @@ button {
   display: flex;
   align-items: center;
   gap: 3px;
-  height: 1.5rem;
+  height: 2.8rem;
   flex: 1;
   min-width: 0;
   cursor: pointer;
 }
 .bar {
   flex: 1;
-  min-height: 3px;
+  min-height: 8px;
   border-radius: var(--radius-pill);
   background: linear-gradient(
     to right,

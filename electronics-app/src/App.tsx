@@ -22,7 +22,7 @@ import BottomBar from "./components/bottombar";
 import ControlButton from "./components/controlbutton";
 import MaterialTag from "./components/materialtag";
 import StepLabel from "./components/steplabel";
-import AudioPlayer from "./components/audioplayer";
+import TranscriptContainer from "./components/transcriptcontainer";
 import { getPeaks } from "./utils/getPeaks";
 
 useGLTF.preload("/models/placeholder-models/scene.gltf");
@@ -31,21 +31,6 @@ function BreadBoard() {
   const { scene } = useGLTF("/models/placeholder-models/scene.gltf");
 
   return <primitive object={scene} scale={1} position={[0, 0, 0]} />;
-}
-
-function SpinningBox() {
-  const meshRef = useRef<Mesh>(null);
-
-  useFrame((_state, delta) => {
-    if (!meshRef.current) return;
-  });
-
-  return (
-    <mesh ref={meshRef}>
-      <boxGeometry args={[1.5, 1.5, 1.5]} />
-      <meshStandardMaterial color="royalblue" />
-    </mesh>
-  );
 }
 
 const cam_pos: [number, number, number] = [-1, 2, 0.1];
@@ -88,7 +73,6 @@ function App() {
   const [flowVisible, setFlowVisible] = useState(false);
   const [resetCount, setResetCount] = useState(0);
 
-  const audioRef = useRef<HTMLAudioElement>(null);
   const [peaks, setPeaks] = useState<number[]>([]);
   const [src, setSrc] = useState("");
 
@@ -163,13 +147,7 @@ function App() {
         </div>
         <div className="chat-section">
           <h2 style={{ margin: 0, padding: 0 }}>Chat and Transcript</h2>
-          <p className="chat-text">
-            An LED only lets current flow one way. The longer leg is the anode
-            (+). The shorter leg is the cathode (−), and it goes toward ground.
-          </p>
-          <audio ref={audioRef} src={src} autoPlay />
-          <AudioPlayer audioRef={audioRef} peaks={peaks}></AudioPlayer>
-          <div className={"line"}></div>
+          <TranscriptContainer src={src} peaks={peaks} />
         </div>
       </div>
       <BottomBar></BottomBar>
