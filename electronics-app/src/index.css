@@ -1,3 +1,9 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 :root {
   --aqua: #16807b;
   --aquadark: #0e5f5b;
@@ -78,6 +84,20 @@ h3 {
   margin: 0;
   padding: 0;
 } */
+input {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+}
+
+input::selection,
+textarea::selection {
+  background-color: var(--aqualight);
+  color: #000000;
+}
+input:focus {
+  outline: 2px solid var(--aqualight);
+  outline-offset: 2px;
+}
 
 .chat-text {
   font-size: 1.3rem;
@@ -276,7 +296,6 @@ button {
 }
 
 .elevated-btn.action-btn.active.material-tag {
-  box-sizing: border-box;
   height: 4.5rem;
   aspect-ratio: 2;
   box-shadow: 0 2px 0 var(--aquadark);
@@ -289,7 +308,6 @@ button {
 
 .elevated-btn.action-btn.step-label {
   aspect-ratio: auto;
-  box-sizing: border-box;
   height: 4.5rem;
   box-shadow: 0 2px 0 var(--line);
   display: flex;
@@ -307,7 +325,7 @@ button {
 .waveform {
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 0.2rem;
   height: 2.8rem;
   flex: 1;
   min-width: 0;
@@ -329,4 +347,45 @@ button {
   background-color: var(--line);
   width: 100%;
   margin-top: 2rem;
+}
+
+.elevated-btn.action-btn.dark-color-btn {
+  background-color: var(--black);
+  border-color: var(--black);
+  box-shadow: 0 5px 0 #000000;
+}
+
+.input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.input-mic-btn {
+  position: absolute;
+  top: 0;
+  /* Fills the input's right padding (3.5rem) inside its border, so the
+     icon is centered in that empty space. */
+  right: 2.7px;
+  width: 3.5rem;
+  height: calc(3.5rem + 5px);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  cursor: pointer;
+}
+
+.input-bar {
+  width: 100%;
+  background-color: var(--cloud);
+  color: var(--pebble);
+  padding: 0.5rem 3.5rem 0.5rem 1rem;
+  height: calc(3.5rem + 5px);
+  border-radius: var(--radius-m);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: solid 2.7px var(--line);
 }

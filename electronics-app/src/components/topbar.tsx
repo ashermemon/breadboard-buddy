@@ -19,7 +19,7 @@ export default function TopBar({ setFilled, streak, filled }: Props) {
         setFilled={setFilled}
         filled={filled}
       ></FragmentedProgressBar>
-      <button className="x-btn" style={{ gap: 10 }}>
+      <button className="x-btn" style={{ gap: "0.6rem" }}>
         <Flame
           size={25}
           strokeWidth={2.5}

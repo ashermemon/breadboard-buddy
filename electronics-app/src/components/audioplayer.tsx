@@ -90,7 +90,7 @@ export default function AudioPlayer({ peaks, audioRef }: Props) {
       style={{
         flexDirection: "row",
         display: "flex",
-        gap: 15,
+        gap: "0.9rem",
         alignItems: "center",
         width: "100%",
         justifyContent: "space-between",

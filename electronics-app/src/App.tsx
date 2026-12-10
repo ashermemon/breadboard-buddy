@@ -24,6 +24,7 @@ import MaterialTag from "./components/materialtag";
 import StepLabel from "./components/steplabel";
 import TranscriptContainer from "./components/transcriptcontainer";
 import { getPeaks } from "./utils/getPeaks";
+import Chatbox from "./components/chatbox";
 
 useGLTF.preload("/models/placeholder-models/scene.gltf");
 
@@ -147,7 +148,10 @@ function App() {
         </div>
         <div className="chat-section">
           <h2 style={{ margin: 0, padding: 0 }}>Chat and Transcript</h2>
-          <TranscriptContainer src={src} peaks={peaks} />
+          <div style={{ display: "flex", flexDirection: "column", gap: "1.6rem" }}>
+            <TranscriptContainer src={src} peaks={peaks} />
+            <Chatbox></Chatbox>
+          </div>
         </div>
       </div>
       <BottomBar></BottomBar>
