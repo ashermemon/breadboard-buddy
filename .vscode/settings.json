@@ -1,0 +1,4 @@
+{
+  "deno.enablePaths": ["electronics-app/supabase/functions"],
+  "deno.lint": true
+}

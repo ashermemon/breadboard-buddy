@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
-import { supabase } from "./supabase";
+import { useEffect, useState, type FormEvent } from "react";
+import type { Session } from "@supabase/supabase-js";
+import { supabase } from "../utils/supabase";
 
 export default function Auth() {
   const [email, setEmail] = useState("");
-  const [session, setSession] = useState(null);
+  const [session, setSession] = useState<Session | null>(null);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
 
@@ -30,7 +31,7 @@ export default function Auth() {
     };
   }, []);
 
-  async function sendMagicLink(event) {
+  async function sendMagicLink(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setMessage("");
 
